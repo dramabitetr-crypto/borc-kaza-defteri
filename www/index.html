@@ -12,7 +12,7 @@ html,body{margin:0;background:var(--krem);color:var(--yazi);font-family:system-u
 header{background:var(--yesil);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
 header h1{font-size:19px;margin:0;flex:1}
 header button{background:none;border:0;color:#fff;font-size:22px;padding:4px 8px}
-main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
+main{padding:14px 14px calc(96px + var(--reklam,0px));max-width:640px;margin:0 auto}
 .kart{background:var(--kart);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .ozet{background:linear-gradient(135deg,var(--yesil),var(--yesil2));color:#fff}
 .ozet .buyuk{font-size:30px;font-weight:700;margin:4px 0 10px}
@@ -29,8 +29,8 @@ main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
 .kisi .tutar{margin-left:auto;text-align:right;font-weight:700}
 .arti{color:var(--yesil2)}.eksi{color:var(--kirmizi)}
 .bos{text-align:center;color:var(--soluk);padding:30px 10px}
-.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--altin);color:#1b1500;border:0;border-radius:28px;padding:15px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--cizgi);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--reklam,0px) + env(safe-area-inset-bottom));background:var(--altin);color:#1b1500;border:0;border-radius:28px;padding:15px 20px;font-size:16px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+nav{position:fixed;bottom:var(--reklam,0px);left:0;right:0;background:#fff;border-top:1px solid var(--cizgi);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;background:none;border:0;padding:10px 0 12px;font-size:12px;color:var(--soluk);display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button span{font-size:22px}
 nav button.aktif{color:var(--yesil);font-weight:700}
@@ -50,7 +50,7 @@ textarea{min-height:110px;font-size:13px}
 .kayit:last-child{border-bottom:0}
 .kayit .not{flex:1;font-size:14px}
 .kayit .sil{background:none;border:0;color:var(--soluk);font-size:18px;padding:4px 8px}
-.perde{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.perde{position:fixed;inset:0 0 var(--reklam,0px) 0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .perde.acik{display:flex}
 .modal{background:var(--krem);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 .modal h2{margin:0 0 6px;font-size:19px}
@@ -60,7 +60,7 @@ textarea{min-height:110px;font-size:13px}
 .vakit .sayi{font-size:22px;font-weight:700;min-width:64px;text-align:right}
 .vakit button{border:0;border-radius:10px;width:40px;height:40px;font-size:20px;background:#F1EDE3}
 .vakit button.kildim{background:var(--yesil);color:#fff;width:auto;padding:0 12px;font-size:14px;font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:90%;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(150px + var(--reklam,0px) + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:90%;text-align:center}
 .toast.goster{opacity:1}
 h3{margin:0 0 8px;font-size:16px}
 .not-kutu{font-size:13px;color:var(--soluk);line-height:1.45}
@@ -84,6 +84,9 @@ select{appearance:auto}
 .zk-orta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .zk-ad{font-size:17px;font-weight:700;color:var(--yesil)}.zk-sayi{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.zk-hedef{color:var(--soluk);font-size:14px}
 nav button{font-size:11px}
+/* Reklam varken alt boşluğu reklam kaplar */
+html.reklamli nav{padding-bottom:0}
+html.reklamli .modal{padding-bottom:18px}
 </style>
 </head>
 <body>
@@ -101,6 +104,7 @@ nav button{font-size:11px}
 <div class="toast" id="toast"></div>
 
 <script src="ibadet.js"></script>
+<script src="reklam.js"></script>
 <script>
 "use strict";
 /* ---------- VERİ ---------- */

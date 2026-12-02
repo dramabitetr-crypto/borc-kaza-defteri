@@ -56,6 +56,12 @@ jobs:
           cp android-ek/drawable/ic_stat_cami.xml android/app/src/main/res/drawable/
           grep -c "permission" $M
 
+      - name: AdMob uygulama kimliği
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5951496006096955~8100339410"/>\n    </application>#' $M
+          grep -n "APPLICATION_ID" $M
+
       - name: Android 16 (API 36) hedefi
         run: |
           V=android/variables.gradle
