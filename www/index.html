@@ -105,6 +105,7 @@ html.reklamli .modal{padding-bottom:18px}
 
 <script src="ibadet.js"></script>
 <script src="reklam.js"></script>
+<script src="diger.js"></script>
 <script>
 "use strict";
 /* ---------- VERİ ---------- */
@@ -366,6 +367,7 @@ function ayarSayfasi(){
     <div class="ikili"><button class="btn ikincil" id="yedekPaylas">📤 Yedeği paylaş</button><button class="btn ikincil" id="yedekYukle">📥 Yedeği yükle</button></div>
     <label>Yedek kodu</label><textarea id="yedekKutu" placeholder="Yedek kodunu buraya yapıştır"></textarea>
   </div>
+  <div class="kart"><h3>📱 Diğer uygulamalarımız</h3>${digerUygulamalar("tv.dukkan.borckaza")}</div>
   <div class="kart"><h3>Hakkında</h3><p class="not-kutu" style="margin:0">Ezan Vakti, Kaza, Borç Defteri · sürüm 1.2<br>Ezan vakitleri, zikirmatik, kaza namazı ve borç takibi bir arada. Verilerin hiçbir sunucuya gönderilmez; internet yalnızca kurları ve ezan vakitlerini almak için kullanılır. Vakitler Diyanet İşleri Başkanlığı verileridir.</p></div>
   <button class="btn tehlike" id="hepsiniSil">Tüm verileri sil</button>`;
   $("#icerik").innerHTML=h;
