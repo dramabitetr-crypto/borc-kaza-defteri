@@ -1,0 +1,135 @@
+12-24 18:46:07.693  4061  4082 I GAv4    : Google Analytics 18.5.89 is starting up. To enable debug logging on a device run:
+12-24 18:46:07.693  4061  4082 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-24 18:46:07.997   495   536 I ActivityManager: Start proc 4105:com.android.chrome/u0a132 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-24 18:46:08.055  4105  4105 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:08.056  4105  4105 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:08.069  3430  3462 I BugleRcsEngine: [57] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+12-24 18:46:08.246  2973  3785 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:08.246  2973  3785 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:08.514  3430  3462 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-24 18:46:08.529  3430  3710 I BugleRcsEngine: [108] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+12-24 18:46:08.581  3906  3950 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 18:46:08.581  3906  3950 I FA      : To enable faster debug mode event logging run:
+12-24 18:46:08.581  3906  3950 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+12-24 18:46:08.750  4242  4242 I GAv4    : Google Analytics 201.7.02 is starting up. To enable debug logging on a device run:
+12-24 18:46:08.750  4242  4242 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-24 18:46:09.067  2973  2992 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:09.067  2973  2992 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:09.366   425   425 V installd: DexInv: --- END '/data/app/~~hsFls9dIvEfFkRj7eYQACg==/tv.dukkan.borckaza-yFhUe8hhuvgtVrsxGvu25g==/base.apk' (success) ---
+12-24 18:46:09.379   495   553 V BackupManagerService: [UserID:0] restoreAtInstall pkg=tv.dukkan.borckaza token=1 restoreSet=0
+12-24 18:46:09.607  4451  4451 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:09.607  4451  4451 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.Linux.open(Native Method)
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:09.633   716  4483 E BackupHelper: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-24 18:46:09.858  3430  3902 I BugleRcsEngine: [126] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+12-24 18:46:09.945  1152  2302 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-24 18:46:10.154  4510  4510 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:10.154  4510  4510 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:10.287  1661  1661 I MediaProvider: Invalidating LocalCallingIdentity cache for package tv.dukkan.borckaza. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 18:46:10.288  1720  1720 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) }
+12-24 18:46:10.298   690   690 D AvrcpMediaPlayerList: Name of package changed: tv.dukkan.borckaza
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.Linux.open(Native Method)
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-24 18:46:10.323  3430  3902 E BugleRcsEngine: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-24 18:46:10.330  3430  3710 I BugleRcsEngine: [108] xly.c: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: true
+12-24 18:46:10.631  4510  4582 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-24 18:46:11.252   495  1922 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=tv.dukkan.borckaza/.MainActivity} from uid 2000
+12-24 18:46:11.458   495   536 I ActivityManager: Start proc 4716:tv.dukkan.borckaza/u0a167 for pre-top-activity {tv.dukkan.borckaza/tv.dukkan.borckaza.MainActivity}
+12-24 18:46:11.523  4687  4687 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:11.523  4687  4687 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:11.557  4716  4716 I TetheringManager: registerTetheringEventCallback:tv.dukkan.borckaza
+12-24 18:46:11.646  4716  4716 I WebViewFactory: Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-24 18:46:11.783  4716  4716 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 18:46:11.784  4716  4716 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 18:46:11.790  1379  3369 I PeopleInitIntentOp: Not initializing debuggability
+12-24 18:46:12.461   495   536 I ActivityManager: Start proc 4770:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 18:46:12.492  4716  4716 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/tv.dukkan.borckaza/cache/WebView/Crashpad: No such file or directory (2)
+12-24 18:46:12.515  4770  4770 W webview_servic: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 18:46:12.525   495   536 I ActivityManager: Start proc 4796:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {tv.dukkan.borckaza/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 18:46:12.565  4770  4770 I webview_servic: The ClassLoaderContext is a special shared library.
+12-24 18:46:12.565  4770  4770 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-24 18:46:12.567  4770  4770 I webview_servic: The ClassLoaderContext is a special shared library.
+12-24 18:46:12.567  4770  4770 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-24 18:46:12.589  2973  3029 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:12.589  2973  3029 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:12.627  2973  3169 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:12.627  2973  3169 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:12.650   495  1032 D ConnectivityService: requestNetwork for uid/pid:10167/4716 NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ]
+12-24 18:46:12.658   495   641 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:12.658   495   641 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:12.659  4716  4716 D Capacitor: Starting BridgeActivity
+12-24 18:46:12.660  1050  1050 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:15.634  1152  4458 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 18:46:15.634  1152  4443 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 18:46:15.645  1379  4449 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 18:46:15.672  1379  4449 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://8BI3R9y_-ELIcN8y-fKz-lQD9KvMuJJNV421_l9pTkDKeGC2z_Ox8HmObkCYAxr7ajc5p1kH-nOZQqCmfTlebg==@tv.dukkan.borckaza/ was not found. Marking affiliation data as stale...
+12-24 18:46:16.121  2973  3169 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:16.121  2973  3169 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:16.165  4510  4660 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 18:46:16.165  4510  4660 I FA      : To enable faster debug mode event logging run:
+12-24 18:46:16.165  4510  4660 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
+12-24 18:46:16.473   419   419 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-24 18:46:17.182  2973  3169 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:17.182  2973  3169 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:17.979   495   524 D ConnectivityService: requestNetwork for uid/pid:10167/4716 NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ]
+12-24 18:46:17.986   495   641 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:17.986   495   641 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:17.987  1050  1050 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.062  4716  5166 W GooglePlayServicesUtil: Google Play services out of date for tv.dukkan.borckaza.  Requires 212800000 but found 201817023
+12-24 18:46:18.076  4716  5170 W GooglePlayServicesUtil: Google Play services out of date for tv.dukkan.borckaza.  Requires 212800000 but found 201817023
+12-24 18:46:18.512   495   534 D ArtManagerInternalImpl: /data/misc/iorapd/tv.dukkan.borckaza/22/tv.dukkan.borckaza.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 18:46:18.513   495   534 I ActivityTaskManager: Displayed tv.dukkan.borckaza/.MainActivity: +1s876ms
+12-24 18:46:18.526  4716  4716 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-24 18:46:18.586  4716  4716 D Capacitor/AdMob|BannerExecutor: Ad ID: ca-app-pub-5951496006096955/9119188874
+12-24 18:46:18.629  2973  3169 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:18.629  2973  3169 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:18.724  4716  5163 D ng      : File /data/user/0/tv.dukkan.borckaza/cache/1762298034389.dex not found. No need for deletion
+12-24 18:46:18.726   495  2368 D ConnectivityService: requestNetwork for uid/pid:10167/4716 NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ]
+12-24 18:46:18.726   495   641 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.726   495   641 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.726  1050  1050 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.736   495  1708 D ConnectivityService: requestNetwork for uid/pid:10167/4716 NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ]
+12-24 18:46:18.736   495   641 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.737   495   641 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.764  1050  1050 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: tv.dukkan.borckaza] ] with score 60 and providerId 3
+12-24 18:46:18.787  4716  5273 D ProfileInstaller: Installing profile for tv.dukkan.borckaza
+12-24 18:46:18.814  4716  5281 W GooglePlayServicesUtil: Google Play services out of date for tv.dukkan.borckaza.  Requires 254730000 but found 201817023
+12-24 18:46:19.089  4716  4716 I chromium: [INFO:CONSOLE(1116)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1116)
+12-24 18:46:19.162  5069  5145 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 18:46:19.162  5069  5145 I FA      : To enable faster debug mode event logging run:
+12-24 18:46:19.162  5069  5145 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+12-24 18:46:19.377  5104  5191 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 18:46:19.377  5104  5191 I FA      : To enable faster debug mode event logging run:
+12-24 18:46:19.377  5104  5191 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.maps
+12-24 18:46:19.551  2973  3071 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 18:46:19.551  2973  3071 E libc    : Access denied finding property "service.adb.tls.port"
+12-24 18:46:19.617   690   690 D AvrcpMediaPlayerList: Name of package changed: tv.dukkan.borckaza
+12-24 18:46:19.711  1152  4103 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:tv.dukkan.borckaza flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 18:46:20.188  4716  4716 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-24 18:46:20.759  1961  5386 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:20.760  1961  5386 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:21.162  5437  5437 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:21.163  5437  5437 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 18:46:21.374  5437  5475 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-24 18:46:22.027   495   523 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 18:46:22.029   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 18:46:22.029   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 18:46:22.029   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 18:46:22.029   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 18:46:22.029   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:tv.dukkan.borckaza flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 18:46:22.501  5437  5477 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-24 18:46:22.501  5437  5477 I FA      : To enable faster debug mode event logging run:
+12-24 18:46:22.501  5437  5477 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+12-24 18:46:23.173  1152  1654 I ChmraDebugLogger: [53] +vision.ocr:-1

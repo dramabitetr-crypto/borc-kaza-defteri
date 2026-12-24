@@ -1,0 +1,27 @@
+cihaz sdk_gphone_x86_64 11 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
+Starting: Intent { cmp=tv.dukkan.borckaza/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.borckaza/.MainActivity TotalTime: 1876 WaitTime: 1884 Complete 
+süreç 4716
+çıkış bilgisi ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+
+web görünümleri ["https://localhost/","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html","https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-load","https://googleads.g.doubleclick.net/mads/gma?caps=inlineVideo_interactiveVideo_m","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html"]
+web alanı [0,2340.25,2065.25,"0px"] [393,751,2.75,"en","en-US","Chrome/83.0.4103.106","0px","bosluksuz reklamli"]
+ilk ekran ["Choose location","US","UTC"]
+liste ["ID",["Jakarta","Surabaya","Medan"],0]
+konum ["hesap","vakit"]
+paylaş penceresi android/com.android.internal.app.ChooserActivity t9}
+yedek penceresi android/com.android.internal.app.ChooserActivity t9} 913
+sürüm yazısı · version 2.22
+ödüllü reklam hazır mı true true
+reklam ekranı tv.dukkan.borckaza/com.google.android.gms.ads.AdActivity t9}
+ödüllü kapandı 10
+ödül [true,"0px","bosluksuz","Ad-free day  Your ad-free day is on. Thank you!"]
+yorum eklentisi red: Request review failed
+yorumdan sonra tv.dukkan.borckaza/.MainActivity t9}
+zikir 5
+internetsiz [false,6]
+çökme 0 0
+konsol []
+bellek TOTAL   125982    67432    49924        0   125982    78220    53292    21010
+süre 178921
