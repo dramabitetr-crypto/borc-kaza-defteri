@@ -4,10 +4,16 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.provider.Settings;
+import android.view.View;
+import android.view.Window;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -84,7 +90,6 @@ public class VakitKutusuPlugin extends Plugin {
     /** Tam ekran çizemeyen telefonlarda durum çubuğunun ve alt çubuğun arkasındaki renkler. */
     @PluginMethod
     public void cubuk(PluginCall call) {
-        final int ust, alt;
         try {
             ust = Color.parseColor(call.getString("ust", "#0E4D3A"));
             alt = Color.parseColor(call.getString("alt", "#0E4D3A"));
@@ -92,9 +97,34 @@ public class VakitKutusuPlugin extends Plugin {
             call.reject("renk");
             return;
         }
+        altKoyu = Boolean.TRUE.equals(call.getBoolean("altKoyu", false));
+        cubukVar = true;
         getActivity().runOnUiThread(() -> {
-            getActivity().getWindow().getDecorView().setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { ust, ust, alt, alt }));
+            cubukUygula();
             call.resolve();
         });
+    }
+
+    private int ust, alt;
+    private boolean altKoyu, cubukVar;
+
+    private void cubukUygula() {
+        Window w = getActivity().getWindow();
+        View d = w.getDecorView();
+        int sol = d.getPaddingLeft(), yukari = d.getPaddingTop(), sag = d.getPaddingRight(), asagi = d.getPaddingBottom();
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, d);
+        c.setAppearanceLightStatusBars(false);
+        c.setAppearanceLightNavigationBars(!altKoyu);
+        d.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { ust, ust, alt, alt }));
+        // Android, pencere arka planı değişince kenar boşluklarını sıfırlar; geri konmazsa sayfa bir an saatin altına kayar.
+        d.setPadding(sol, yukari, sag, asagi);
+        ViewCompat.requestApplyInsets(d);
+    }
+
+    /** Telefon koyu görünüme geçince Capacitor arka planı temaya döndürüyor; rengi yeniden uygula. */
+    @Override
+    protected void handleOnConfigurationChanged(Configuration yeni) {
+        super.handleOnConfigurationChanged(yeni);
+        if (cubukVar) getActivity().getWindow().getDecorView().post(this::cubukUygula);
     }
 }

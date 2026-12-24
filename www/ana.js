@@ -40,7 +40,7 @@ function temaUygula() {
 let _cubuk = "";
 function cubukRengi(koyu) {
   const P = (window.Capacitor && window.Capacitor.Plugins) || {}; if (!P.VakitKutusu || !P.VakitKutusu.cubuk) return; const ust = sayfa === "vakit" && !altSayfa && evBugun() ? GOK[evSuanki() || "yatsi"][0] : koyu ? "#0F4535" : "#0E4D3A", alt = koyu ? "#14201B" : "#FFFFFF", an = ust + alt; if (an === _cubuk) return; _cubuk = an;
-  (async () => { try { if (P.SystemBars) { await P.SystemBars.setStyle({ bar: "StatusBar", style: "DARK" }); await P.SystemBars.setStyle({ bar: "NavigationBar", style: koyu ? "DARK" : "LIGHT" }); } if (an === _cubuk) await P.VakitKutusu.cubuk({ ust, alt }); } catch (e) {} })();
+  try { P.VakitKutusu.cubuk({ ust, alt, altKoyu: koyu }).catch(() => {}); } catch (e) {}
 }
 
 /* ---------- Pencereler ---------- */
