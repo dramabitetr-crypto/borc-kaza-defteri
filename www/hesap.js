@@ -51,32 +51,35 @@ const HICRI_AY = {
 function hicriYazi(d) { const h = hicri(d); return h ? `${h.g} ${(HICRI_AY[Dil.simdi] || HICRI_AY.en).split("|")[h.a - 1]} ${h.y}` : ""; }
 
 /* ---------- Hesap yöntemleri ----------
-   f: sabah açısı, y: yatsı açısı, d: yatsı akşamdan kaç dk sonra, ek: dakika payları [imsak, güneş, öğle, ikindi, akşam, yatsı] */
+   f: sabah açısı, y: yatsı açısı, d: yatsı akşamdan kaç dk sonra, ek: dakika payları [imsak, güneş, öğle, ikindi, akşam, yatsı]
+   Paylar 24 Aralık 2026'da ülkelerin yayımladığı tablolarla karşılaştırılıp ayarlandı (yarım dakika = yukarı yuvarlama). */
 const YONTEM = {
   mwl: { ad: "Muslim World League", f: 18, y: 17, ek: [0, 0, 1, 0, 0, 0] },
   diyanet: { ad: "Diyanet (Türkiye)", f: 18, y: 17, ek: [0, -7, 5, 4, 7, 0] },
   ummulkura: { ad: "Umm al-Qura (Makkah)", f: 18.5, d: 90, ram: 120 },
-  dubai: { ad: "Dubai (UAE)", f: 18.2, y: 18.2, ek: [0, -3, 3, 3, 3, 0] },
+  dubai: { ad: "Dubai (UAE)", f: 18.2, y: 18.2, ek: [0, -3.5, 3, 1, 3.5, 0] },
   kuveyt: { ad: "Kuwait", f: 18, y: 17.5 },
   katar: { ad: "Qatar", f: 18, d: 90 },
-  umman: { ad: "Oman", f: 18, y: 18, ek: [0, 0, 5, 5, 5, 1] },
+  umman: { ad: "Oman", f: 18, y: 18, ek: [0, 0, 5, 5, 6, 1] },
   urdun: { ad: "Jordan", f: 18, y: 18, ek: [0, 0, 1, 0, 5, 0] },
   misir: { ad: "Egyptian General Authority", f: 19.5, y: 17.5, ek: [0, 0, 1, 0, 0, 0] },
-  fas: { ad: "Morocco (Habous)", f: 19, y: 17, ek: [0, 0, 5, 0, 5, 0] },
-  cezayir: { ad: "Algeria", f: 18, y: 17, ek: [0, 0, 1, 0, 3, 0] },
-  tunus: { ad: "Tunisia", f: 18, y: 18, ek: [0, 0, 7, 0, 1, 0] },
+  fas: { ad: "Morocco (Habous)", f: 19, y: 17, ek: [0, -3.5, 5, 0.5, 4.5, 0] },
+  cezayir: { ad: "Algeria", f: 18, y: 17, ek: [0, 0, 1, 0, 3.5, 0] },
+  tunus: { ad: "Tunisia", f: 18, y: 18, ek: [-1, 0, 7, 0, 3, 0] },
   karaci: { ad: "University of Karachi", f: 18, y: 18, ek: [0, 0, 1, 0, 0, 0] },
-  kemenag: { ad: "Kemenag (Indonesia)", f: 20, y: 18, ek: [2, -2, 3, 2, 2, 2] },
-  jakim: { ad: "JAKIM (Malaysia)", f: 18, y: 18, ek: [3, -1, 2, 2, 2, 2] },
+  kemenag: { ad: "Kemenag (Indonesia)", f: 20, y: 18, ek: [2.5, -2, 3.5, 2.5, 3.5, 2.5] },
+  jakim: { ad: "JAKIM (Malaysia)", f: 18, y: 18, ek: [2.5, -1, 2.5, 2, 2, 2] },
   singapur: { ad: "MUIS (Singapore)", f: 20, y: 18, ek: [0, 0, 1, 0, 1, 0] },
   isna: { ad: "ISNA (North America)", f: 15, y: 15, ek: [0, 0, 1, 0, 0, 0] },
   aycem: { ad: "Moonsighting Committee", hazir: "MoonsightingCommittee" },
   rusya: { ad: "Russia (DUM)", f: 16, y: 15, ek: [0, 0, 1, 0, 0, 0] },
-  ortaasya: { ad: "Central Asia (15° / 15°)", f: 15, y: 15, ek: [0, -3, 3, 3, 3, 0] },
+  ortaasya: { ad: "Central Asia (15° / 15°)", f: 15, y: 15, ek: [0, -3, 3, 2.5, 3, 0] },
   fransa: { ad: "France (12° / 12°)", f: 12, y: 12, ek: [0, 0, 1, 0, 0, 0] },
   tahran: { ad: "Tehran (Shia)", f: 17.7, y: 14, m: 4.5 },
 };
 const ULKE_YONTEM = { SA: "ummulkura", YE: "ummulkura", BH: "ummulkura", AE: "dubai", KW: "kuveyt", QA: "katar", OM: "umman", JO: "urdun", EG: "misir", SD: "misir", SY: "misir", LB: "misir", PS: "misir", IL: "misir", LY: "misir", IQ: "misir", MA: "fas", EH: "fas", DZ: "cezayir", TN: "tunus", PK: "karaci", IN: "karaci", BD: "karaci", AF: "karaci", LK: "karaci", NP: "karaci", ID: "kemenag", MY: "jakim", BN: "singapur", SG: "singapur", US: "isna", CA: "isna", RU: "rusya", KZ: "ortaasya", KG: "ortaasya", UZ: "ortaasya", TJ: "ortaasya", TM: "ortaasya", FR: "fransa", IR: "tahran", TR: "diyanet", CY: "diyanet", AZ: "diyanet", GE: "diyanet", BA: "diyanet", RS: "diyanet", ME: "diyanet", MK: "diyanet", AL: "diyanet", XK: "diyanet", BG: "diyanet", RO: "diyanet", GR: "diyanet", UA: "diyanet", MD: "diyanet", DE: "diyanet", AT: "diyanet", CH: "diyanet", NL: "diyanet", BE: "diyanet" };
+/* Aynı açıyı kullanıp payı farklı olan ülkeler (yalnızca ülkenin kendi yöntemi seçiliyken) */
+const ULKE_EK = { UZ: () => [-3, 0, 0, -0.5, 3.5, 2.5], KZ: (v) => (v.enlem >= 48 ? [0, -5, 5, 5.5, 5, 0] : null) };
 const HANEFI_ULKE = "PK IN BD AF NP KZ KG UZ TJ TM RU".split(" ");
 const yontemOto = (v) => ULKE_YONTEM[v.ulke] || "mwl", yontemKod = (v) => (YONTEM[v.yontem] ? v.yontem : yontemOto(v));
 
@@ -86,8 +89,8 @@ function vakitHesapla(v, bas, n) {
   const kod = yontemKod(v), y = YONTEM[kod], yer = new adhan.Coordinates(v.enlem, v.boylam), liste = [], ekle = v.fark || {}, hanefi = v.asr ? v.asr === 2 : HANEFI_ULKE.includes(v.ulke);
   for (let i = 0; i < n; i++) {
     const g = new Date(bas.getFullYear(), bas.getMonth(), bas.getDate() + i);
-    let p; if (y.hazir) p = adhan.CalculationMethod[y.hazir](); else { p = adhan.CalculationMethod.Other(); p.fajrAngle = y.f; if (y.d) { const h = hicri(g); p.ishaInterval = y.ram && h && h.a === 9 ? y.ram : y.d; } else p.ishaAngle = y.y; if (y.m) p.maghribAngle = y.m; const e = y.ek || [0, 0, 0, 0, 0, 0]; p.methodAdjustments = { fajr: e[0], sunrise: e[1], dhuhr: e[2], asr: e[3], maghrib: e[4], isha: e[5] }; }
-    p.madhab = hanefi ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi; p.highLatitudeRule = adhan.HighLatitudeRule.recommended(yer); p.polarCircleResolution = adhan.PolarCircleResolution.AqrabYaum;
+    let p; if (y.hazir) p = adhan.CalculationMethod[y.hazir](); else { p = adhan.CalculationMethod.Other(); p.fajrAngle = y.f; if (y.d) { const h = hicri(g); p.ishaInterval = y.ram && h && h.a === 9 ? y.ram : y.d; } else p.ishaAngle = y.y; if (y.m) p.maghribAngle = y.m; const e = (kod === yontemOto(v) && ULKE_EK[v.ulke] && ULKE_EK[v.ulke](v)) || y.ek || [0, 0, 0, 0, 0, 0]; p.methodAdjustments = { fajr: e[0], sunrise: e[1], dhuhr: e[2], asr: e[3], maghrib: e[4], isha: e[5] }; }
+    p.madhab = hanefi ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi; p.highLatitudeRule = Math.abs(v.enlem) > 48 ? adhan.HighLatitudeRule.TwilightAngle : adhan.HighLatitudeRule.MiddleOfTheNight; /* kuzeyde açıya göre: Kazakistan'ın resmî yaz vakitleriyle aynı sonucu verir */ p.polarCircleResolution = adhan.PolarCircleResolution.AqrabYaum;
     p.adjustments = { fajr: ekle.imsak || 0, sunrise: ekle.gunes || 0, dhuhr: ekle.ogle || 0, asr: ekle.ikindi || 0, maghrib: ekle.aksam || 0, isha: ekle.yatsi || 0 };
     const t = new adhan.PrayerTimes(yer, g, p), s = { tarih: evTarihAnahtar(g), imsak: hmYaz(t.fajr), gunes: hmYaz(t.sunrise), ogle: hmYaz(t.dhuhr), ikindi: hmYaz(t.asr), aksam: hmYaz(t.maghrib), yatsi: hmYaz(t.isha) };
     if (s.imsak && s.gunes && s.ogle && s.ikindi && s.aksam && s.yatsi) liste.push(s);

@@ -8,7 +8,7 @@
   const KIMLIK = { banner: "ca-app-pub-5951496006096955/9119188874", odullu: "ca-app-pub-5951496006096955/2599795795" };
   const P = (window.Capacitor && window.Capacitor.Plugins) || {}, AdMob = P.AdMob;
   let hazir = false, odulYuklu = false, odulBekliyor = false, bannerAcik = false, bekle = 30000, gosteriliyor = false;
-  window.gizlilikSecenegi = { gerekli: false, ac() {} }; window.odulluVar = () => !!(AdMob && KIMLIK.odullu && odulYuklu); window.reklamOdul = (ver, olmadi) => olmadi && olmadi(); window.odulIste = () => {}; window.bannerDurum = () => {}; window.bannerGizle = () => {};
+  window.gizlilikSecenegi = { gerekli: false, ac() {} }; window.odulluVar = () => !!(AdMob && KIMLIK.odullu && odulYuklu); window.odulKart = () => !!(AdMob && KIMLIK.odullu); window.reklamOdul = (ver, olmadi) => olmadi && olmadi(); window.odulIste = () => {}; window.bannerDurum = () => {}; window.bannerGizle = () => {};
   if (!AdMob) return;
   const reklamsiz = () => { try { return (V.ayar.reklamsiz || 0) > Date.now(); } catch (e) { return false; } };
   let sonBoy = 0, gizli = false;
