@@ -1,0 +1,27 @@
+cihaz sdk_gphone64_x86_64 16 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 133.0.6943.137)
+Starting: Intent { cmp=tv.dukkan.borckaza/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.borckaza/.MainActivity TotalTime: 4574 WaitTime: 4575 Complete 
+süreç 2252
+çıkış bilgisi ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+
+web görünümleri ["https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-load","https://localhost/","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html"]
+web alanı [136,2340.25,2139.5,"0px"] [393,778,2.75,"en","en-US","Chrome/133.0.6943.137","0px",""]
+ilk ekran ["Choose location","US","UTC"]
+liste ["ID",["Jakarta","Surabaya","Medan"],0]
+konum ["hesap","vakit"]
+paylaş penceresi com.android.intentresolver/.ChooserActivityLauncher t7}
+yedek penceresi com.android.intentresolver/.ChooserActivityLauncher t7} 913
+sürüm yazısı · version 2.22
+ödüllü reklam hazır mı true true
+reklam ekranı tv.dukkan.borckaza/com.google.android.gms.ads.AdActivity t7}
+ödüllü kapandı 10
+ödül [true,"0px","","Ad-free day  Your ad-free day is on. Thank you!"]
+yorum eklentisi red: Request review failed
+yorumdan sonra tv.dukkan.borckaza/.MainActivity t7}
+zikir 5
+internetsiz [false,6]
+çökme 0 0
+konsol []
+bellek TOTAL   106486    45420    20396    14294   244804    59493    40341    14476
+süre 185881
