@@ -87,7 +87,7 @@ function aylikAc() {
 /* ---------- Konum seçimi ---------- */
 let _ulkeler = null; const _diy = {};
 function evKonumSec() {
-  clearInterval(evSayac); const v = evVeri(), ilk = !evHazir(v); baslik(T("konumSec"), !ilk && (() => ciz())); if (!ilk) altSayfa = true;
+  clearInterval(evSayac); const v = evVeri(), ilk = !evHazir(v); baslik(T("konumSec"), !ilk && (() => ciz())); if (!ilk) { altSayfa = true; temaUygula(); }
   if (!_ulkeler) { const c = new Intl.Collator(Dil.yerel); _ulkeler = ["TR", ...Object.keys(window.SEHIRLER || {})].map((k) => [k, ulkeAdi(k)]).sort((a, b) => c.compare(a[1], b[1])); if (Dil.simdi === "tr") _ulkeler.unshift(["KK", "Kuzey Kıbrıs (KKTC)"]); }
   let ulke = ilk ? ulkeTahmin() : v.ulke, kay = ilk ? (Dil.simdi === "tr" || ulke === "TR" ? "diyanet" : "hesap") : v.kaynak; if (!_ulkeler.some(([k]) => k === ulke)) ulke = "TR";
   $("#icerik").innerHTML = `<div class="kart"><h3>${ik("yer")}${T("konumSor")}</h3><label for="uSec">${T("ulke")}</label><select id="uSec">${_ulkeler.map(([k, a]) => `<option value="${k}" ${k === ulke ? "selected" : ""}>${kacis(a)}</option>`).join("")}</select><div id="kayAlan"></div><div id="yerAlan"></div></div><p class="not-kutu ortala">${T("gizliNot")}</p>`;
