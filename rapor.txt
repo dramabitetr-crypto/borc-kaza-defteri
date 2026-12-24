@@ -1,0 +1,25 @@
+cihaz sdk_gphone64_x86_64 13 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+Starting: Intent { cmp=tv.dukkan.borckaza/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.borckaza/.MainActivity TotalTime: 1336 WaitTime: 1342 Complete 
+süreç 3337
+çıkış bilgisi ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+
+web görünümleri ["https://localhost/","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html","https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-load","https://googleads.g.doubleclick.net/mads/gma?caps=inlineVideo_interactiveVideo_m"]
+web alanı [0,2340.25,2139.5,"0px"] [393,778,2.75,"en","en-US","Chrome/109.0.5414.123","0px","reklamli"]
+ilk ekran ["Choose location","US","UTC"]
+Riyad 2:11 AM 3:34 AM 8:53 AM 11:51 AM 2:11 PM 3:41 PM
+iller 82
+ilçeler ["Bursa","Büyükorhan","Gemlik"]
+Bursa ["hesap",45,false,""]
+YOK .vk-z[data-k=yatsi]
+izin penceresi topResumedActivity=ActivityRecord{2afa735 u0 tv.dukkan.borckaza/.MainActivity} t9}
+ayara atılmadı mı EVET, uygulamada
+ilk kurulan bildirimler [0,{"imsak":false,"gunes":false,"ogle":false,"ikindi":false,"aksam":false,"yatsi":false},{"display":"granted"}]
+sonra ["21:30",31,"{\"id\":1000,\"title\":\"Time for Isha\",\"body\":\"Riyadh · Isha: 9:30 PM\",\"schedule\":{\"at\":\"Thu Dec 24 21:30:00 UTC 2026\",\"count\":1,\"repeats\":false},\"sound\":\"vakit_tini.wav\",\"isExactNotification\":true,\"isExactMandatory\":false}",{"exact_alarm":"granted"},"[{\"id\":\"vakit_tini\",\"name\":\"Prayer notifications\",\"description\":\"\",\"importance\":4,\"visibility\":-1000,\"sound\":\"android.resource://tv.dukkan.borckaza/raw/vakit_tini\",\"vibration\":true,\"lights\":false,\"lightColor\":\"#000000\"},{\"id\":\"default\",\"name\":\"Default\",\"description\":\"Default\",\"importance\":3,\"visibility\":-1000,\"sound\":\"content://settings/system/notification_sound\",\"vibration\":false,\"lights\":false,\"lightColor\":\"#000000\"}]"]
+alarm sayısı 93
+tam vakit kartı false
+ses ayarı topResumedActivity=ActivityRecord{2afa735 u0 tv.dukkan.borckaza/.MainActivity} t9}
+TEST HATASI page.evaluate: Target page, context or browser has been closed
+    at E (/home/runner/work/borc-kaza-defteri/borc-kaza-defteri/test.js:22:55)
+    at /home/runner/work/borc-kaza-defteri/borc-kaza-defteri/test.js:35:313

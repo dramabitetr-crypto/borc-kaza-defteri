@@ -1,0 +1,121 @@
+12-24 21:27:55.105   484  2125 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=tv.dukkan.borckaza/.MainActivity} from uid 2000
+12-24 21:27:55.124   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:27:55.153   484   514 I ActivityManager: Start proc 3337:tv.dukkan.borckaza/u0a174 for next-top-activity {tv.dukkan.borckaza/tv.dukkan.borckaza.MainActivity}
+12-24 21:27:55.155   484  1647 D CoreBackPreview: Window{86fd7f6 u0 Splash Screen tv.dukkan.borckaza}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@89d7094, mPriority=0}
+12-24 21:27:55.162  3337  3337 I dukkan.borckaza: Using CollectorTypeCC GC.
+12-24 21:27:55.163  3337  3337 W dukkan.borckaza: Unexpected CPU variant for x86: x86_64.
+12-24 21:27:55.163  3337  3337 W dukkan.borckaza: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 21:27:55.199  3337  3337 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~ASSrKrmhYcG3Ojx2MO-wpw==/tv.dukkan.borckaza-6AspK7reB-YmEuAlRWnNZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ASSrKrmhYcG3Ojx2MO-wpw==/tv.dukkan.borckaza-6AspK7reB-YmEuAlRWnNZQ==/lib/x86_64:/data/app/~~ASSrKrmhYcG3Ojx2MO-wpw==/tv.dukkan.borckaza-6AspK7reB-YmEuAlRWnNZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/tv.dukkan.borckaza
+12-24 21:27:55.213  3337  3337 V GraphicsEnvironment: ANGLE Developer option for 'tv.dukkan.borckaza' set to: 'default'
+12-24 21:27:55.214  3337  3337 V GraphicsEnvironment: ANGLE GameManagerService for tv.dukkan.borckaza: false
+12-24 21:27:55.521  1027  2062 W .gms.persistent: Verification of org.chromium.net.ExperimentalBidirectionalStream org.chromium.net.impl.CronetUrlRequestContext.a(java.lang.String, org.chromium.net.BidirectionalStream$Callback, java.util.concurrent.Executor, java.lang.String, java.util.List, int, boolean, java.util.Collection, boolean, int, boolean, int, long) took 206.800ms (319.15 bytecodes/s) (3736B approximate peak alloc)
+12-24 21:27:55.543   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:27:55.766  3337  3337 I WebViewFactory: Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-24 21:27:55.768  3337  3337 W dukkan.borckaza: Entry not found
+12-24 21:27:55.768  3337  3337 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/lib/x86_64:/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 21:27:55.769  3337  3337 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/lib/x86_64:/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-24 21:27:55.827  3337  3380 I cr_VariationsUtils: Failed reading seed file "/data/user/0/tv.dukkan.borckaza/app_webview/variations_seed_new"
+12-24 21:27:55.827  3337  3380 I cr_VariationsUtils: Failed reading seed file "/data/user/0/tv.dukkan.borckaza/app_webview/variations_seed"
+12-24 21:27:55.905   484   514 I ActivityManager: Start proc 3392:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {tv.dukkan.borckaza/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 21:27:56.096  1200  2909 W libc    : Access denied finding property "ro.hardware.chipname"
+12-24 21:27:56.104   484   514 I ActivityManager: Start proc 3421:com.google.android.webview:webview_apk/u0a123 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-24 21:27:56.110  3421  3421 I iew:webview_apk: Using CollectorTypeCC GC.
+12-24 21:27:56.110  3421  3421 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-24 21:27:56.110  3421  3421 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-24 21:27:56.113   484  2541 D ConnectivityService: requestNetwork for uid/pid:10174/3337 activeRequest: null callbackRequest: 96 [NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 21:27:56.114   484   683 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:27:56.114   484   683 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:27:56.114   484   683 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:27:56.114   484   683 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=97, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:27:56.124  3337  3337 D Capacitor: Starting BridgeActivity
+12-24 21:27:56.221   484  2098 D CoreBackPreview: Window{be1b941 u0 tv.dukkan.borckaza/tv.dukkan.borckaza.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a042c27, mPriority=0}
+12-24 21:27:56.446   484   502 I ActivityTaskManager: Displayed tv.dukkan.borckaza/.MainActivity: +1s336ms
+12-24 21:27:56.628  3421  3421 W iew:webview_apk: Entry not found
+12-24 21:27:56.657  3421  3421 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/lib/x86_64:/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-24 21:27:56.676  1200  2996 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-24 21:27:56.716  3392  3392 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 21:27:56.718  3421  3421 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/lib/x86_64:/data/app/~~vSHb91BCvMXA-dALNK9bcw==/com.google.android.webview-XIL-CGyKY_LlxLtxozJ4cg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vzQF81pj8OuOwNTyWc1pFw==/com.google.android.trichromelibrary_541412337-0BzuqHvKdLL4yfc4p_uLyg==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-24 21:27:56.731  1200  2996 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-24 21:27:56.731  1200  2996 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-24 21:27:56.753  3421  3421 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-24 21:27:56.754  3421  3421 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.webview: false
+12-24 21:27:56.759  3421  3421 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-24 21:27:56.826  1483  1483 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=tv.dukkan.borckaza fieldId=2131230960 fieldName=null extras=null}, false)
+12-24 21:27:57.161   484  1789 D CoreBackPreview: Window{86fd7f6 u0 Splash Screen tv.dukkan.borckaza EXITING}: Setting back callback null
+12-24 21:27:57.164   484  2405 W InputManager-JNI: Input channel object '86fd7f6 Splash Screen tv.dukkan.borckaza (client)' was disposed without first being removed with the input manager!
+12-24 21:27:57.173  3421  3500 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-24 21:27:57.175   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:27:57.434  3421  3501 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-24 21:27:57.499  1549  1549 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-24 21:27:57.530  3421  3498 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-24 21:27:57.530  3421  3498 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-24 21:27:58.227   941   941 D MediaPlayerList: Name of package changed: tv.dukkan.borckaza
+12-24 21:27:58.279   968   968 D CarrierSvcBindHelper: onPackageModified: tv.dukkan.borckaza
+12-24 21:27:58.288   968   968 D ImsResolver: maybeAddedImsService, packageName: tv.dukkan.borckaza
+12-24 21:27:58.531  1027  2062 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):2)
+12-24 21:27:58.550   484   683 W LastMileLogger: Failed to stop event tracing: /sys/kernel/debug/tracing/instances/wifi/tracing_on: open failed: ENOENT (No such file or directory)
+12-24 21:27:58.856   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:28:00.091  2637  2666 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 21:28:00.096  2637  2666 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 21:28:00.219   484  1789 D ConnectivityService: requestNetwork for uid/pid:10174/3337 activeRequest: null callbackRequest: 101 [NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 21:28:00.220   484   683 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:00.220   484   683 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:00.220   484   683 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:00.220   484   683 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:00.755  3337  3337 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-24 21:28:00.802  3337  3337 D Capacitor/AdMob|BannerExecutor: Ad ID: ca-app-pub-5951496006096955/9119188874
+12-24 21:28:00.803  1200  2996 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-24 21:28:00.803  1200  2996 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-24 21:28:00.803  1200  2996 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-24 21:28:01.021  3337  3691 W ziparchive: Unable to open '/data/user/0/tv.dukkan.borckaza/cache/1762298034389.dm': No such file or directory
+12-24 21:28:01.022  3337  3691 D ng      : File /data/user/0/tv.dukkan.borckaza/cache/1762298034389.dex not found. No need for deletion
+12-24 21:28:01.031   484  1998 D ConnectivityService: requestNetwork for uid/pid:10174/3337 activeRequest: null callbackRequest: 103 [NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 21:28:01.032   484   683 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.032   484   683 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.032   484   683 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.032   484   683 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.040   484  1169 D ConnectivityService: requestNetwork for uid/pid:10174/3337 activeRequest: null callbackRequest: 107 [NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 21:28:01.041   484   683 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.041   484   683 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.041   484   683 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.041   484   683 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: tv.dukkan.borckaza UnderlyingNetworks: Null] ]
+12-24 21:28:01.045   484   533 E VerityUtils: Failed to measure fs-verity, errno 1: /data/app/~~ASSrKrmhYcG3Ojx2MO-wpw==/tv.dukkan.borckaza-6AspK7reB-YmEuAlRWnNZQ==/base.apk
+12-24 21:28:01.122  3337  3828 W GooglePlayServicesUtil: Google Play services out of date for tv.dukkan.borckaza.  Requires 254730000 but found 231818047
+12-24 21:28:01.164  1200  2913 I BlockstoreStorage: Clearing Blockstore Data for package tv.dukkan.borckaza [CONTEXT service_id=258 ]
+12-24 21:28:01.281  3337  3840 D ProfileInstaller: Installing profile for tv.dukkan.borckaza
+12-24 21:28:01.456   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:28:01.497  3337  3337 I chromium: [INFO:CONSOLE(1116)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/production/sdk-core-v40-impl.js?n=true&lv=sdk_20190107_RC02 (1116)
+12-24 21:28:02.507  3337  3337 I chromium: [INFO:CONSOLE(1123)] "The jsLoaded GMSG has been sent", source: https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html (1123)
+12-24 21:28:02.926  1675  1937 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-24 21:28:02.926  1675  1937 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-24 21:28:03.582   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:28:04.554  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-24 21:28:04.554  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-24 21:28:04.554  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-24 21:28:04.554  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:269)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:272)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.fstat(BlockGuardOs.java:194)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.fstat(ForwardingOs.java:261)
+12-24 21:28:04.555  1713  1713 D StrictMode: 	at libcore.io.IoBridge.open(IoBridge.java:563)
+12-24 21:28:04.586  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:447)
+12-24 21:28:04.586  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:943)
+12-24 21:28:04.586  1713  1713 D StrictMode: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.chmod(BlockGuardOs.java:81)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.chmod(ForwardingOs.java:165)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:419)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:846)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.BlockGuardOs.remove(BlockGuardOs.java:365)
+12-24 21:28:04.587  1713  1713 D StrictMode: 	at libcore.io.ForwardingOs.remove(ForwardingOs.java:673)
+12-24 21:28:05.037  2637  3183 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 21:28:05.037  2637  3183 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 21:28:05.521   484   513 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-24 21:28:05.521   484   513 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-24 21:28:05.572  4109  4109 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 21:28:05.573  4109  4109 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-24 21:28:05.872   484   512 D AppWidgetServiceImpl: Provider info from ComponentInfo{tv.dukkan.borckaza/tv.dukkan.borckaza.VakitKutusu} won't be persisted.
+12-24 21:28:05.901  1549  1549 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=24, reason=tv.dukkan.borckaza is added]
