@@ -5,10 +5,10 @@
    Uygulama tarayıcıda açılırsa (eklenti yoksa) hiçbir şey yapmaz. */
 (function () {
   "use strict";
-  const KIMLIK = { banner: "ca-app-pub-5951496006096955/9119188874", odullu: "" };
+  const KIMLIK = { banner: "ca-app-pub-5951496006096955/9119188874", odullu: "ca-app-pub-5951496006096955/2599795795" };
   const P = (window.Capacitor && window.Capacitor.Plugins) || {}, AdMob = P.AdMob;
-  let hazir = false, odulYuklu = false, bannerAcik = false, bekle = 30000, gosteriliyor = false;
-  window.gizlilikSecenegi = { gerekli: false, ac() {} }; window.odulluVar = () => !!(AdMob && KIMLIK.odullu && odulYuklu); window.reklamOdul = (ver, olmadi) => olmadi && olmadi(); window.bannerDurum = () => {}; window.bannerGizle = () => {};
+  let hazir = false, odulYuklu = false, odulBekliyor = false, bannerAcik = false, bekle = 30000, gosteriliyor = false;
+  window.gizlilikSecenegi = { gerekli: false, ac() {} }; window.odulluVar = () => !!(AdMob && KIMLIK.odullu && odulYuklu); window.reklamOdul = (ver, olmadi) => olmadi && olmadi(); window.odulIste = () => {}; window.bannerDurum = () => {}; window.bannerGizle = () => {};
   if (!AdMob) return;
   const reklamsiz = () => { try { return (V.ayar.reklamsiz || 0) > Date.now(); } catch (e) { return false; } };
   let sonBoy = 0, gizli = false;
@@ -21,9 +21,10 @@
   };
   window.bannerGizle = async (g) => { if (g === gizli) return; gizli = g; boy(sonBoy); if (bannerAcik) try { await (g ? AdMob.hideBanner() : AdMob.resumeBanner()); } catch (e) {} }; // klavye açıkken
   async function odulHazirla() { if (!hazir || !KIMLIK.odullu || odulYuklu) return; try { await AdMob.prepareRewardVideoAd({ adId: KIMLIK.odullu, isTesting: false }); odulYuklu = true; bekle = 30000; if (window.reklamsizKart) reklamsizKart(); } catch (e) { setTimeout(odulHazirla, bekle); bekle = Math.min(bekle * 2, 600000); } }
+  window.odulIste = () => { if (hazir && KIMLIK.odullu && !odulBekliyor && !reklamsiz()) { odulBekliyor = true; odulHazirla(); } }; // yalnızca Ayarlar açılınca yüklenir
   window.reklamOdul = function (ver, olmadi) {
     if (!odulYuklu || gosteriliyor) return olmadi && olmadi(); gosteriliyor = true; odulYuklu = false; let kazandi = false, bitti = false; const d = [];
-    const bitir = () => { if (bitti) return; bitti = true; gosteriliyor = false; d.forEach((p) => Promise.resolve(p).then((h) => h && h.remove && h.remove()).catch(() => {})); setTimeout(() => (kazandi ? ver() : olmadi && olmadi()), 60); odulHazirla(); };
+    const bitir = () => { if (bitti) return; bitti = true; gosteriliyor = false; d.forEach((p) => Promise.resolve(p).then((h) => h && h.remove && h.remove()).catch(() => {})); odulBekliyor = false; setTimeout(() => (kazandi ? ver() : olmadi && olmadi()), 60); };
     d.push(AdMob.addListener("onRewardedVideoAdReward", () => (kazandi = true)), AdMob.addListener("onRewardedVideoAdDismissed", bitir), AdMob.addListener("onRewardedVideoAdFailedToShow", bitir)); AdMob.showRewardVideoAd().then(() => { kazandi = true; }).catch(bitir);
   };
   async function izinAl() {
@@ -32,7 +33,7 @@
   async function baslat() {
     if (!(await izinAl())) return;
     try { // Namaz uygulaması: yalnızca genel izleyiciye uygun reklamlar
-      await AdMob.initialize({ initializeForTesting: false, maxAdContentRating: "General" }); hazir = true; AdMob.addListener("bannerAdSizeChanged", (b) => boy(b && bannerAcik ? b.height : 0)); AdMob.addListener("bannerAdFailedToLoad", () => boy(0)); bannerDurum(); odulHazirla(); setInterval(bannerDurum, 60000);
+      await AdMob.initialize({ initializeForTesting: false, maxAdContentRating: "General" }); hazir = true; AdMob.addListener("bannerAdSizeChanged", (b) => boy(b && bannerAcik ? b.height : 0)); AdMob.addListener("bannerAdFailedToLoad", () => boy(0)); bannerDurum(); setInterval(bannerDurum, 60000); if (typeof sayfa !== "undefined" && sayfa === "ayar") odulIste();
     } catch (e) { boy(0); }
   }
   if (document.readyState === "complete") baslat(); else window.addEventListener("load", baslat);

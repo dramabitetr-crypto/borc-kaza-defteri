@@ -16,7 +16,7 @@ const Dil = (() => {
 window.Dil = Dil;
 const T = (k, ...a) => { const s = DILLER[Dil.simdi][k] !== undefined ? DILLER[Dil.simdi][k] : DILLER.en[k] !== undefined ? DILLER.en[k] : k; return a.length ? s.replace(/\{(\d)\}/g, (_, i) => (a[i] === undefined ? "" : a[i])) : s; };
 const tarihYaz = (d, o) => { try { return d.toLocaleDateString(Dil.yerel, o); } catch (e) { return d.toLocaleDateString("en", o); } };
-const ulkeAdi = (k) => { if (k === "TR" && Dil.simdi === "en") return "Türkiye"; try { return new Intl.DisplayNames([Dil.yerel], { type: "region" }).of(k); } catch (e) { return k; } };
+const ulkeAdi = (k) => { if (k === "TR" && Dil.simdi === "en") return "Türkiye"; let a = ""; try { a = new Intl.DisplayNames([Dil.yerel], { type: "region" }).of(k); } catch (e) {} return a && a !== k ? a : (window.ULKE_EN && ULKE_EN[k]) || k; };
 
 /* İnternetten JSON alır. Önce sayfanın kendi isteği; olmazsa telefonun isteği denenir (bazı ağlarda yalnız biri çalışır). */
 const _sureli = (p, ms) => new Promise((a, r) => { const z = setTimeout(() => r(new Error("süre")), ms); p.then((x) => { clearTimeout(z); a(x); }, (e) => { clearTimeout(z); r(e); }); });
@@ -42,7 +42,13 @@ const _hf = (() => { try { return new Intl.DateTimeFormat("en-u-ca-islamic-umalq
 function hicri(d) { // {g, a, y} (Ümmü'l-Kurâ takvimi + kullanıcının düzeltmesi)
   if (!_hf) return null; const e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (V.vakit && V.vakit.hicriFark || 0), 12), p = {}; for (const x of _hf.formatToParts(e)) p[x.type] = parseInt(x.value, 10); return { g: p.day, a: p.month, y: p.year || p.relatedYear, t: e };
 }
-function hicriYazi(d) { const h = hicri(d); if (!h) return ""; let ay; try { ay = new Intl.DateTimeFormat(Dil.yerel + (Dil.yerel.includes("-u-") ? "-ca-islamic-umalqura" : "-u-ca-islamic-umalqura"), { month: "long" }).format(h.t); } catch (e) { ay = h.a; } return `${h.g} ${ay} ${h.y}`; }
+/* Ay adları burada yazılı: eski telefonlar hicri ay yerine miladi ay adı gösterebiliyor */
+const HICRI_AY = {
+  tr: "Muharrem|Safer|Rebiülevvel|Rebiülahir|Cemaziyelevvel|Cemaziyelahir|Recep|Şaban|Ramazan|Şevval|Zilkade|Zilhicce", en: "Muharram|Safar|Rabi' al-Awwal|Rabi' al-Thani|Jumada al-Ula|Jumada al-Akhirah|Rajab|Sha'ban|Ramadan|Shawwal|Dhu al-Qi'dah|Dhu al-Hijjah",
+  ar: "محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة", id: "Muharam|Safar|Rabiulawal|Rabiulakhir|Jumadilawal|Jumadilakhir|Rajab|Syakban|Ramadan|Syawal|Zulkaidah|Zulhijah",
+  fr: "Mouharram|Safar|Rabia al awal|Rabia ath-thani|Joumada al oula|Joumada ath-thania|Rajab|Chaabane|Ramadan|Chawwal|Dhou al qi'da|Dhou al hijja", ru: "Мухаррам|Сафар|Раби аль-авваль|Раби ас-сани|Джумада аль-уля|Джумада ас-сания|Раджаб|Шаабан|Рамадан|Шавваль|Зуль-каада|Зуль-хиджа"
+};
+function hicriYazi(d) { const h = hicri(d); return h ? `${h.g} ${(HICRI_AY[Dil.simdi] || HICRI_AY.en).split("|")[h.a - 1]} ${h.y}` : ""; }
 
 /* ---------- Hesap yöntemleri ----------
    f: sabah açısı, y: yatsı açısı, d: yatsı akşamdan kaç dk sonra, ek: dakika payları [imsak, güneş, öğle, ikindi, akşam, yatsı] */
