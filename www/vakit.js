@@ -133,14 +133,16 @@ let _bilKuyruk = Promise.resolve();
 function evBildirimKur() { _bilKuyruk = _bilKuyruk.then(_bilKur, _bilKur); return _bilKuyruk; }
 async function _bilKur() {
   const L = LN(); if (!L) return; const v = evVeri(), acik = EV_SIRA.filter((k) => v.bildirim[k]), ileri = evIleri(v);
+  // "Tam vaktinde" izni yoksa bildirimi izinsiz türden kur: yoksa eklenti kullanıcıyı habersizce telefon ayarına atıyor. İzni aşağıdaki kart açıklayarak ister.
+  let tam = true; try { tam = (await L.checkExactNotificationSetting()).exact_alarm === "granted"; } catch (e) {}
   // Ayar ve vakitler değişmediyse yeniden kurma (30 günlük bildirim kurmak pahalı)
-  const imza = [Dil.simdi, acik.join(), v.onceDk, v.ses, saat12(), v.ilceId, v.ilceAdi, ileri.length ? ileri[ileri.length - 1].tarih : "", ileri[0] ? EV_SIRA.map((k) => ileri[Math.min(3, ileri.length - 1)][k]).join() : "", evTarihAnahtar(new Date()).slice(0, 5)].join("|"); if (v.bilImza === imza) return;
+  const imza = [tam, Dil.simdi, acik.join(), v.onceDk, v.ses, saat12(), v.ilceId, v.ilceAdi, ileri.length ? ileri[ileri.length - 1].tarih : "", ileri[0] ? EV_SIRA.map((k) => ileri[Math.min(3, ileri.length - 1)][k]).join() : "", evTarihAnahtar(new Date()).slice(0, 5)].join("|"); if (v.bilImza === imza) return;
   try {
     const b = await L.getPending(), eski = (b.notifications || []).filter((n) => n.id >= 1000 && n.id < 3000).map((n) => ({ id: n.id })); if (eski.length) await L.cancel({ notifications: eski });
     if (!acik.length) { v.bilImza = imza; kaydet(); return; } if ((await L.checkPermissions()).display !== "granted") return;
     const kn = await kanalKur(v);
     const simdi = new Date(), liste = []; let id = 1000;
-    for (const g of ileri) for (const k of acik) { const z = new Date(evZaman(g.tarih, g[k]).getTime() - v.onceDk * 60000); if (z <= simdi || z - simdi > 30 * 864e5 || liste.length >= 180) continue; const o = { id: id++, title: v.onceDk ? T("bOnce", vAd(k), v.onceDk) : T("bVakit", vAd(k)), body: `${yerAdi(v)} · ${vAd(k)}: ${saatY(g[k])}`, schedule: { at: z, allowWhileIdle: true }, channelId: kn.id, smallIcon: "ic_stat_cami", iconColor: "#0E4D3A" }; if (kn.sound) o.sound = kn.sound; liste.push(o); }
+    for (const g of ileri) for (const k of acik) { const z = new Date(evZaman(g.tarih, g[k]).getTime() - v.onceDk * 60000); if (z <= simdi || z - simdi > 30 * 864e5 || liste.length >= 180) continue; const o = { id: id++, title: v.onceDk ? T("bOnce", vAd(k), v.onceDk) : T("bVakit", vAd(k)), body: `${yerAdi(v)} · ${vAd(k)}: ${saatY(g[k])}`, schedule: { at: z, allowWhileIdle: true }, channelId: kn.id, smallIcon: "ic_stat_cami", iconColor: "#0E4D3A", isExactNotification: tam }; if (kn.sound) o.sound = kn.sound; liste.push(o); }
     if (liste.length) await L.schedule({ notifications: liste }); v.bilImza = imza; kaydet();
   } catch (e) { /* bildirim kurulamazsa uygulama çalışmaya devam eder */ }
 }
