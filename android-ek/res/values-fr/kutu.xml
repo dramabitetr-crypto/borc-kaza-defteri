@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">Heures de prière</string>
+    <string name="kutu_aciklama">Horaires du jour et temps restant avant la prochaine prière</string>
+    <string name="kutu_bos">Touche pour choisir ta ville</string>
+</resources>

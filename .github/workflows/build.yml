@@ -43,18 +43,44 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Uygulama simgesi ve açılış ekranı
+      - name: Simge, açılış ekranı, ana ekran kutusu, tını ve çeviriler
         run: |
-          cp -r android-ek/res/. android/app/src/main/res/
-          ls android/app/src/main/res/mipmap-xxxhdpi/ android/app/src/main/res/mipmap-anydpi-v26/
+          R=android/app/src/main/res
+          find $R -name 'splash.png' -delete
+          cp -r android-ek/res/. $R/
+          cp android-ek/java/*.java android/app/src/main/java/tv/dukkan/borckaza/
+          sed -i 's#<item name="android:background">@null</item>#&\n        <item name="android:windowBackground">@color/cubuk</item>#' $R/values/styles.xml
+          grep -A1 '@null' $R/values/styles.xml | grep -q 'windowBackground">@color/cubuk'
+          ls $R/mipmap-xxxhdpi/ $R/raw $R/layout android/app/src/main/java/tv/dukkan/borckaza/
 
-      - name: Bildirim izinleri ve bildirim simgesi
+      - name: İzinler, dik ekran ve ana ekran kutusu tanımı
         run: |
+          python3 - <<'PY'
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"', 1)
+          s = s.replace("</application>", """    <receiver
+                  android:name=".VakitKutusu"
+                  android:exported="false"
+                  android:label="@string/kutu_ad">
+                  <intent-filter>
+                      <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      <action android:name="android.intent.action.TIME_SET" />
+                      <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                  </intent-filter>
+                  <meta-data
+                      android:name="android.appwidget.provider"
+                      android:resource="@xml/kutu_bilgi" />
+              </receiver>
+          </application>""", 1)
+          izin = "".join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ("POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "VIBRATE"))
+          s = s.replace("</manifest>", izin + '    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />\n    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />\n</manifest>', 1)
+          open(p, "w", encoding="utf-8").write(s)
+          PY
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' $M
+          grep -q 'VakitKutusu' $M && grep -q 'SCHEDULE_EXACT_ALARM' $M && grep -q 'screenOrientation="portrait"' $M
           mkdir -p android/app/src/main/res/drawable
           cp android-ek/drawable/ic_stat_cami.xml android/app/src/main/res/drawable/
-          grep -c "permission" $M
 
       - name: AdMob uygulama kimliği
         run: |
@@ -71,7 +97,7 @@ jobs:
       - name: Sabit imza ve sürüm numarası
         run: |
           G=android/app/build.gradle
-          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.${{ github.run_number }}\"/" $G
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"2.${{ github.run_number }}\"/" $G
           python3 - <<'PY'
           p = "android/app/build.gradle"
           s = open(p).read()

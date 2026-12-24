@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">Prayer times</string>
+    <string name="kutu_aciklama">Today\'s prayer times and a countdown to the next one</string>
+    <string name="kutu_bos">Tap to choose your city</string>
+</resources>

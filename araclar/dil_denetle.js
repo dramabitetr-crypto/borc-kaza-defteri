@@ -1,0 +1,5 @@
+/* Diller tam mı? node araclar/dil_denetle.js : eksik/fazla anahtar, {0} yer tutucuları ve çevrilmemiş metin arar */
+const fs = require("fs"), vm = require("vm"), K = __dirname + "/../www/"; const c = {}; vm.createContext(c); vm.runInContext(["dil.js", "diller.js"].map((f) => fs.readFileSync(K + f, "utf8").replace('"use strict";', "")).join("\n") + ";globalThis.D=DILLER;globalThis.A=DIL_ADLARI", c);
+const t = Object.keys(c.D.tr), yt = (s) => (s.match(/\{\d\}/g) || []).sort().join(); let hata = 0;
+for (const d of Object.keys(c.A)) { const o = c.D[d]; if (!o) { console.log(d, "YOK"); hata++; continue; } const e = t.filter((k) => !(k in o)), f = Object.keys(o).filter((k) => !t.includes(k)), y = t.filter((k) => k in o && yt(o[k]) !== yt(c.D.tr[k])), ay = d === "tr" || d === "en" ? [] : t.filter((k) => o[k] === c.D.en[k] && !/^(z_|v_|k_|y[KDGB]|tamam)/.test(k)); if (e.length || f.length || y.length) hata++; console.log(d, t.length, "eksik", e, "fazla", f, "yer tutucu", y, "İngilizceyle aynı", ay.join(" ")); }
+process.exit(hata ? 1 : 0);

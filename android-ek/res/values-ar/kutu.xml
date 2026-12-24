@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">مواقيت الصلاة</string>
+    <string name="kutu_aciklama">مواقيت اليوم والوقت المتبقي للصلاة القادمة</string>
+    <string name="kutu_bos">المس لاختيار مدينتك</string>
+</resources>

@@ -1,8 +1,14 @@
 {
   "appId": "tv.dukkan.borckaza",
-  "appName": "Ezan Defteri",
+  "appName": "Prayer Times",
   "webDir": "www",
+  "backgroundColor": "#0E4D3A",
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
     "CapacitorHttp": {
       "enabled": true
     },
@@ -10,6 +16,5 @@
       "smallIcon": "ic_stat_cami",
       "iconColor": "#0E4D3A"
     }
-  },
-  "backgroundColor": "#0E4D3A"
+  }
 }

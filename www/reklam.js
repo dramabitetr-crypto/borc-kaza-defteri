@@ -1,36 +1,37 @@
-/* Reklam (AdMob) — alt banner.
-   Banner, telefonun en altında gerçek (native) reklam olarak çıkar.
-   Yüksekliği gelince --reklam değişkenine yazılır; alt menü, + düğmesi
-   ve açılır pencereler o kadar yukarı kayar, böylece reklam hiçbir şeyin
-   üstünü kapatmaz. Uygulama tarayıcıda açılırsa (eklenti yoksa) hiçbir şey yapmaz. */
+/* Reklam (AdMob)
+   1) Alt banner: ekranın en altında durur; yüksekliği --reklam değişkenine yazılır, menü ve pencereler o kadar yukarı kayar.
+   2) Ödüllü video: yalnızca kullanıcı isterse (Ayarlar > Reklamsız gün). İzleyen 24 saat banner görmez.
+   Namaz uygulamasında tam ekran reklam bilerek yoktur. Avrupa'da önce Google'ın izin penceresi (UMP) gösterilir.
+   Uygulama tarayıcıda açılırsa (eklenti yoksa) hiçbir şey yapmaz. */
 (function () {
-  const BANNER_ID = "ca-app-pub-5951496006096955/9119188874";
-  const AdMob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+  "use strict";
+  const KIMLIK = { banner: "ca-app-pub-5951496006096955/9119188874", odullu: "" };
+  const P = (window.Capacitor && window.Capacitor.Plugins) || {}, AdMob = P.AdMob;
+  let hazir = false, odulYuklu = false, bannerAcik = false, bekle = 30000, gosteriliyor = false;
+  window.gizlilikSecenegi = { gerekli: false, ac() {} }; window.odulluVar = () => !!(AdMob && KIMLIK.odullu && odulYuklu); window.reklamOdul = (ver, olmadi) => olmadi && olmadi(); window.bannerDurum = () => {};
   if (!AdMob) return;
-
-  function yukseklikAyarla(px) {
-    const kok = document.documentElement;
-    kok.style.setProperty("--reklam", (px || 0) + "px");
-    kok.classList.toggle("reklamli", px > 0);
+  const reklamsiz = () => { try { return (V.ayar.reklamsiz || 0) > Date.now(); } catch (e) { return false; } };
+  function boy(px) { const k = document.documentElement; k.style.setProperty("--reklam", (px || 0) + "px"); k.classList.toggle("reklamli", px > 0); }
+  window.bannerDurum = async function () {
+    if (!hazir) return; try {
+      if (reklamsiz()) { if (bannerAcik) { bannerAcik = false; await AdMob.removeBanner(); } boy(0); }
+      else if (!bannerAcik) { bannerAcik = true; await AdMob.showBanner({ adId: KIMLIK.banner, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: false }); }
+    } catch (e) { bannerAcik = false; boy(0); }
+  };
+  async function odulHazirla() { if (!hazir || !KIMLIK.odullu || odulYuklu) return; try { await AdMob.prepareRewardVideoAd({ adId: KIMLIK.odullu, isTesting: false }); odulYuklu = true; bekle = 30000; if (window.reklamsizKart) reklamsizKart(); } catch (e) { setTimeout(odulHazirla, bekle); bekle = Math.min(bekle * 2, 600000); } }
+  window.reklamOdul = function (ver, olmadi) {
+    if (!odulYuklu || gosteriliyor) return olmadi && olmadi(); gosteriliyor = true; odulYuklu = false; let kazandi = false, bitti = false; const d = [];
+    const bitir = () => { if (bitti) return; bitti = true; gosteriliyor = false; d.forEach((p) => Promise.resolve(p).then((h) => h && h.remove && h.remove()).catch(() => {})); setTimeout(() => (kazandi ? ver() : olmadi && olmadi()), 60); odulHazirla(); };
+    d.push(AdMob.addListener("onRewardedVideoAdReward", () => (kazandi = true)), AdMob.addListener("onRewardedVideoAdDismissed", bitir), AdMob.addListener("onRewardedVideoAdFailedToShow", bitir)); AdMob.showRewardVideoAd().then(() => { kazandi = true; }).catch(bitir);
+  };
+  async function izinAl() {
+    try { let b = await AdMob.requestConsentInfo(); if (b.status === "REQUIRED" && b.isConsentFormAvailable) b = await AdMob.showConsentForm(); if (b.privacyOptionsRequirementStatus === "REQUIRED") window.gizlilikSecenegi = { gerekli: true, ac: () => AdMob.showPrivacyOptionsForm().catch(() => {}) }; return b.canRequestAds !== false; } catch (e) { return true; } // bağlantı yoksa Google zaten reklam göndermez
   }
-
   async function baslat() {
-    try {
-      await AdMob.initialize({ initializeForTesting: false });
-      AdMob.addListener("bannerAdSizeChanged", (b) => yukseklikAyarla(b && b.height));
-      AdMob.addListener("bannerAdFailedToLoad", () => yukseklikAyarla(0));
-      await AdMob.showBanner({
-        adId: BANNER_ID,
-        adSize: "ADAPTIVE_BANNER",
-        position: "BOTTOM_CENTER",
-        margin: 0,
-        isTesting: false
-      });
-    } catch (e) {
-      yukseklikAyarla(0);
-    }
+    if (!(await izinAl())) return;
+    try { // Namaz uygulaması: yalnızca genel izleyiciye uygun reklamlar
+      await AdMob.initialize({ initializeForTesting: false, maxAdContentRating: "General" }); hazir = true; AdMob.addListener("bannerAdSizeChanged", (b) => boy(b && bannerAcik ? b.height : 0)); AdMob.addListener("bannerAdFailedToLoad", () => boy(0)); bannerDurum(); odulHazirla(); setInterval(bannerDurum, 60000);
+    } catch (e) { boy(0); }
   }
-
-  if (document.readyState === "complete") baslat();
-  else window.addEventListener("load", baslat);
+  if (document.readyState === "complete") baslat(); else window.addEventListener("load", baslat);
 })();

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">Ezan vakitleri</string>
+    <string name="kutu_aciklama">Bugünün vakitleri ve sıradaki vakte kalan süre</string>
+    <string name="kutu_bos">Şehrini seçmek için dokun</string>
+</resources>

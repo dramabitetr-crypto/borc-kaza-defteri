@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">Jadwal salat</string>
+    <string name="kutu_aciklama">Waktu salat hari ini dan hitung mundur ke salat berikutnya</string>
+    <string name="kutu_bos">Ketuk untuk memilih kota</string>
+</resources>

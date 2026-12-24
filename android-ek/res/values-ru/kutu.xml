@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kutu_ad">Время намаза</string>
+    <string name="kutu_aciklama">Время намаза на сегодня и отсчёт до следующего</string>
+    <string name="kutu_bos">Нажмите, чтобы выбрать город</string>
+</resources>
