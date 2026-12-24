@@ -3,9 +3,11 @@ package tv.dukkan.borckaza;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.provider.Settings;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -58,6 +60,25 @@ public class VakitKutusuPlugin extends Plugin {
         JSObject o = new JSObject();
         o.put("destek", oldu);
         call.resolve(o);
+    }
+
+    /** Bildirim kanalının ayar sayfasını açar: kullanıcı kendi ses dosyasını (ör. ezan kaydı) seçebilir. */
+    @PluginMethod
+    public void sesAyari(PluginCall call) {
+        try {
+            Intent i;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                i = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName())
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, call.getString("kanal", ""));
+            } else {
+                i = new Intent(Settings.ACTION_SOUND_SETTINGS);
+            }
+            getActivity().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("açılamadı");
+        }
     }
 
     /** Tam ekran çizemeyen telefonlarda durum çubuğunun ve alt çubuğun arkasındaki renkler. */

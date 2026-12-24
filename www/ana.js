@@ -54,6 +54,11 @@ async function paylas(metin, bs) {
   try { await navigator.clipboard.writeText(metin); } catch (e) { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); } toast(T("kopyalandi"));
 }
 
+/* ---------- Klavye: açıkken alt menü ve reklam çekilir (liste görünsün, yanlışlıkla reklama dokunulmasın) ---------- */
+let _tamBoy = 0;
+function klavyeBak() { const a = document.activeElement, yazi = !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|date|range|button)$/.test(a.type); _tamBoy = Math.max(_tamBoy, window.innerHeight); const k = yazi && window.innerHeight < _tamBoy * 0.78; if (k === document.documentElement.classList.contains("yaziyor")) return; document.documentElement.classList.toggle("yaziyor", k); if (window.bannerGizle) bannerGizle(k); if (k) setTimeout(() => { try { a.scrollIntoView({ block: "center" }); } catch (e) {} }, 60); }
+window.addEventListener("resize", klavyeBak); document.addEventListener("focusin", () => setTimeout(klavyeBak, 50)); document.addEventListener("focusout", () => setTimeout(klavyeBak, 50));
+
 /* ---------- Gezinme ---------- */
 let sayfa = "vakit", altSayfa = false, _geriFn = null;
 function baslik(y, geri) { $("#baslik").textContent = y; document.body.classList.toggle("tam", !y); _geriFn = geri || null; $("#geri").style.display = geri ? "" : "none"; if (y) $("#baslik").focus && 0; }

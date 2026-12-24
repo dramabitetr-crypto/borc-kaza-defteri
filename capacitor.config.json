@@ -10,7 +10,7 @@
       "style": "DARK"
     },
     "CapacitorHttp": {
-      "enabled": true
+      "enabled": false
     },
     "LocalNotifications": {
       "smallIcon": "ic_stat_cami",

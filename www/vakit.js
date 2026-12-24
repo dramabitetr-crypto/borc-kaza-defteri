@@ -23,10 +23,14 @@ function evVeri() { // eksik alanları yerinde tamamlar (başka yerlerdeki bağl
 const evHazir = (v) => (v.kaynak === "hesap" ? v.enlem !== undefined : !!v.ilceId);
 const yerAdi = (v) => (v.kaynak === "hesap" ? v.ilceAdi : adDuzelt(v.ilceAdi)), adDuzelt = (s) => (s && s === s.toLocaleUpperCase("tr") ? s.toLocaleLowerCase("tr").replace(/(^|[\s(/-])(\S)/g, (m, a, b) => a + b.toLocaleUpperCase("tr")) : s || "");
 function yerUzun(v) { const a = yerAdi(v), b = v.kaynak === "hesap" ? ulkeAdi(v.ulke) : adDuzelt(v.sehirAdi); return b && b !== a ? `${a}, ${b}` : a; }
-/* Seçili yerin koordinatı: hesapta ve kıblede kullanılır. Diyanet illerinde il merkezi. */
-function yerKoor(v) { if (v.enlem !== undefined) return { enlem: v.enlem, boylam: v.boylam, sapma: v.sapma || 0 }; const k = IL_KONUM[v.sehirAdi]; return k ? { enlem: k[0], boylam: k[1], sapma: 6 } : null; }
+/* Telefonda duran Diyanet listesi (veri/ilceler.js): [{no, ad, il: [{no, ad, enlem, boylam}]}]. 2: Türkiye, 1: KKTC */
+const _liste = {};
+function diyListe(no) { return _liste[no] || (_liste[no] = window.ILCELER && ILCELER[no] ? ILCELER[no].split(";").map((x) => { const [a, b] = x.split(":"), [n, ad] = a.split("|"); return { no: n, ad, il: b.split(",").map((y) => { const p = y.split("|"); return { no: p[0], ad: p[1], enlem: p[2] / 100, boylam: p[3] / 100 }; }) }; }) : []); }
+function diyYer(id) { for (const no of [2, 1]) for (const p of diyListe(no)) { const y = p.il.find((x) => x.no === String(id)); if (y) return y; } return null; }
+/* Seçili yerin koordinatı: hesapta ve kıblede kullanılır. Türkiye'de ilçenin, bulunamazsa ilin merkezi. */
+function yerKoor(v) { if (v.enlem !== undefined) return { enlem: v.enlem, boylam: v.boylam, sapma: v.sapma || 0 }; const y = v.ilceId && diyYer(v.ilceId); if (y) return { enlem: y.enlem, boylam: y.boylam, sapma: 6 }; const k = IL_KONUM[v.sehirAdi]; return k ? { enlem: k[0], boylam: k[1], sapma: 6 } : null; }
 
-async function evGetir(yol) { const r = await fetch(EV_API + yol, { cache: "no-store" }); if (!r.ok) throw new Error("http " + r.status); return r.json(); }
+const evGetir = (yol) => jsonAl(EV_API + yol);
 
 async function evVakitleriIndir(sessiz) {
   const v = evVeri(); if (!evHazir(v) || evYukleniyor) return;
@@ -37,8 +41,8 @@ async function evVakitleriIndir(sessiz) {
     const d = await evGetir("/vakitler/" + v.ilceId), g = d.map((x) => { const o = { tarih: x.MiladiTarihKisa, hicri: x.HicriTarihUzun || "", kible: x.KibleSaati || "" }; for (const k of EV_SIRA) o[k] = x[EV_ALAN[k]]; return o; });
     if (!g.length) throw new Error("boş"); v.gunler = g; v.alinma = new Date().toISOString(); v.yaklasik = false; oldu = true;
   } catch (e) {
-    // Bağlantı yoksa: elde yarının vakti varsa ona dokunma; yoksa il merkezine göre yaklaşık hesapla
-    const k = yerKoor(v); if (!evIleri(v).length && k) { v.gunler = vakitHesapla(Object.assign({}, v, k, { yontem: "diyanet", asr: 1, fark: {} }), dun, 10); v.yaklasik = true; }
+    // İndirilemediyse: elde ileriye dönük resmî vakit varsa ona dokunma; yoksa ilçeye göre telefonda hesapla
+    const k = yerKoor(v); if (!evIleri(v).length && k) { v.gunler = vakitHesapla(Object.assign({}, v, k, { yontem: "diyanet", asr: 1, fark: {} }), dun, 35); v.yaklasik = true; }
   } finally {
     evYukleniyor = false; kaydet(); evBildirimKur(); kutuYaz();
     if (!sessiz) toast(T(oldu ? "guncellendi" : "alinamadi")); if (sayfa === "vakit" && !modalAcik) ciz();
@@ -63,11 +67,11 @@ function vakitSayfasi() {
   }
   h += ramazanKarti() + kutuKarti() + diniGunKarti();
   h += `<div class="kart"><h3>${ik("zil")}${T("bilBaslik")}</h3><p class="not-kutu">${T(LN() ? "bilNot" : "bilYalniz")}</p><label>${T("bilNeZaman")}</label><div class="secim" id="evOnce">${[0, 5, 10, 15, 30, 45].map((d) => `<button data-d="${d}" class="${v.onceDk === d ? "sec" : ""}">${d ? T("dkOnce", d) : T("vaktinde")}</button>`).join("")}</div>
-    <label>${T("bilSes")}</label><div class="secim" id="evSes">${[["tini", "sesTini"], ["telefon", "sesTel"], ["sessiz", "sesYok"]].map(([k, a]) => `<button data-s="${k}" class="${v.ses === k ? "sec" : ""}">${T(a)}</button>`).join("")}</div><div id="tamVakit"></div></div>`;
+    <label>${T("bilSes")}</label><div class="secim" id="evSes">${[["tini", "sesTini"], ["telefon", "sesTel"], ["sessiz", "sesYok"]].map(([k, a]) => `<button data-s="${k}" class="${v.ses === k ? "sec" : ""}">${T(a)}</button>`).join("")}</div>${v.ses === "telefon" && KT() && KT().sesAyari ? `<p class="not-kutu ust">${T("sesSecNot")}</p><button class="btn ikincil" id="sesSec">${ik("zil")}${T("sesSec")}</button>` : ""}<div id="tamVakit"></div></div>`;
   h += `<div class="ikili"><button class="btn ikincil" id="evAylik">${ik("takvim")}${T("aylik")}</button><button class="btn ikincil" id="evDegis">${ik("yer")}${T("konumDegis")}</button></div>`;
-  h += `<p class="not-kutu ortala">${v.kaynak === "hesap" ? T("kaynakH", YONTEM[yontemKod(v)].ad) : T("kaynakD", v.alinma ? tarihYaz(new Date(v.alinma)) : "–")}${v.kaynak === "hesap" ? "" : ` <button class="link" id="evYenile2">${T("yenile")}</button>`}</p>`;
+  h += `<p class="not-kutu ortala">${v.kaynak === "hesap" || v.yaklasik ? T("kaynakH", v.yaklasik ? "Diyanet" : YONTEM[yontemKod(v)].ad) : T("kaynakD", v.alinma ? tarihYaz(new Date(v.alinma)) : "–")}${v.kaynak === "hesap" ? "" : ` <button class="link" id="evYenile2">${T("yenile")}</button>`}</p>`;
   $("#icerik").innerHTML = h;
-  for (const [q, f] of [["#evYenile", () => evVakitleriIndir(false)], ["#evYenile2", () => evVakitleriIndir(false)], ["#evDegis", evKonumSec], ["#gkYer", evKonumSec], ["#evAylik", aylikAc], ["#gkKible", kibleAc], ["#gkPay", vakitPaylas], ["#kutuEkle", kutuEkle]]) { const e = $(q); if (e) e.onclick = f; }
+  for (const [q, f] of [["#evYenile", () => evVakitleriIndir(false)], ["#evYenile2", () => evVakitleriIndir(false)], ["#evDegis", evKonumSec], ["#gkYer", evKonumSec], ["#evAylik", aylikAc], ["#gkKible", kibleAc], ["#gkPay", vakitPaylas], ["#kutuEkle", kutuEkle], ["#sesSec", sesSec]]) { const e = $(q); if (e) e.onclick = f; }
   diniGunBagla(); tamVakitKarti();
   $$(".vk-z").forEach((b) => (b.onclick = async () => { const k = b.dataset.k; v.bildirim[k] = !v.bildirim[k]; if (v.bildirim[k] && LN() && !(await evBildirimIzni())) v.bildirim[k] = false; else toast(T(v.bildirim[k] ? "bilAcildi" : "bilKapandi", vAd(k))); kaydet(); evBildirimKur(); ciz(); }));
   $$("#evOnce button").forEach((b) => (b.onclick = () => { v.onceDk = +b.dataset.d; kaydet(); evBildirimKur(); ciz(); }));
@@ -104,6 +108,7 @@ async function diyanetYeri(v, ulke) {
   const no = DIYANET_ULKE[ulke], al = $("#yerAlan"); al.innerHTML = `<p class="not-kutu">${T("yukleniyor")}</p>`;
   const buMu = () => $("#yerAlan") === al && $("#uSec").value === ulke && !$("#sAra");
   try {
+    const hz = diyListe(no); if (hz.length && !_diy[no]) { _diy[no] = hz.map((p) => ({ SehirID: p.no, SehirAdi: p.ad })); for (const p of hz) _diy["i" + p.no] = p.il.map((y) => ({ IlceID: y.no, IlceAdi: y.ad })); }
     const sh = _diy[no] || (_diy[no] = await evGetir("/sehirler/" + no)); if (!buMu()) return; const en = Dil.simdi !== "tr", sAd = (s) => (en && ulke !== "TR" ? s.SehirAdiEn : s.SehirAdi) || s.SehirAdi, iAd = (s) => (en && ulke !== "TR" ? s.IlceAdiEn : s.IlceAdi) || s.IlceAdi, tek = sh.length === 1;
     al.innerHTML = `${ulke === "TR" ? `<p class="not-kutu">${T("ilNot")}</p>` : ""}<div ${tek ? "hidden" : ""}><label for="evIl">${T(ulke === "TR" ? "il" : "bolge")}</label><select id="evIl"><option value="">${T(ulke === "TR" ? "ilSec" : "bolge")}</option>${sh.map((s) => `<option value="${s.SehirID}" ${tek || s.SehirID === v.sehirId ? "selected" : ""}>${kacis(adDuzelt(sAd(s)))}</option>`).join("")}</select></div><label for="evIlce">${T(ulke === "TR" ? "ilce" : "sehir")}</label><select id="evIlce" disabled><option>${T(ulke === "TR" ? "onceIl" : "bolge")}</option></select><button class="btn" id="evKaydet" style="margin-top:16px" disabled>${T("kaydetIndir")}</button>`;
     let ilceler = [];
@@ -121,6 +126,9 @@ async function diyanetYeri(v, ulke) {
 const LN = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
 const KANALLAR = { tini: { id: "vakit_tini", sound: "vakit_tini.wav" }, telefon: { id: "vakit_telefon" }, sessiz: { id: "vakit_sessiz" } };
 async function evBildirimIzni() { try { let d = await LN().checkPermissions(); if (d.display !== "granted") d = await LN().requestPermissions(); if (d.display !== "granted") { toast(T("bilIzinYok")); return false; } return true; } catch (e) { return false; } }
+async function kanalKur(v) { const kn = KANALLAR[v.ses] || KANALLAR.tini; try { await LN().createChannel(Object.assign({ name: T("bilBaslik") + (v.ses === "tini" ? "" : ` (${T(v.ses === "sessiz" ? "sesYok" : "sesTel")})`), importance: v.ses === "sessiz" ? 2 : 4, visibility: 1, vibration: v.ses !== "sessiz" }, kn)); } catch (e) {} return kn; }
+/* Telefonun kanal ayarını açar: kullanıcı orada kendi ses dosyasını (ör. ezan kaydı) seçebilir */
+async function sesSec() { const kn = await kanalKur(evVeri()); try { await KT().sesAyari({ kanal: kn.id }); } catch (e) {} }
 let _bilKuyruk = Promise.resolve();
 function evBildirimKur() { _bilKuyruk = _bilKuyruk.then(_bilKur, _bilKur); return _bilKuyruk; }
 async function _bilKur() {
@@ -130,7 +138,7 @@ async function _bilKur() {
   try {
     const b = await L.getPending(), eski = (b.notifications || []).filter((n) => n.id >= 1000 && n.id < 3000).map((n) => ({ id: n.id })); if (eski.length) await L.cancel({ notifications: eski });
     if (!acik.length) { v.bilImza = imza; kaydet(); return; } if ((await L.checkPermissions()).display !== "granted") return;
-    const kn = KANALLAR[v.ses] || KANALLAR.tini; try { await L.createChannel(Object.assign({ name: T("bilBaslik") + (v.ses === "tini" ? "" : ` (${T(v.ses === "sessiz" ? "sesYok" : "sesTel")})`), importance: v.ses === "sessiz" ? 2 : 4, visibility: 1, vibration: v.ses !== "sessiz" }, kn)); } catch (e) {}
+    const kn = await kanalKur(v);
     const simdi = new Date(), liste = []; let id = 1000;
     for (const g of ileri) for (const k of acik) { const z = new Date(evZaman(g.tarih, g[k]).getTime() - v.onceDk * 60000); if (z <= simdi || z - simdi > 30 * 864e5 || liste.length >= 180) continue; const o = { id: id++, title: v.onceDk ? T("bOnce", vAd(k), v.onceDk) : T("bVakit", vAd(k)), body: `${yerAdi(v)} · ${vAd(k)}: ${saatY(g[k])}`, schedule: { at: z, allowWhileIdle: true }, channelId: kn.id, smallIcon: "ic_stat_cami", iconColor: "#0E4D3A" }; if (kn.sound) o.sound = kn.sound; liste.push(o); }
     if (liste.length) await L.schedule({ notifications: liste }); v.bilImza = imza; kaydet();

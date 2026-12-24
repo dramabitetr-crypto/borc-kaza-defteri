@@ -16,7 +16,16 @@ const Dil = (() => {
 window.Dil = Dil;
 const T = (k, ...a) => { const s = DILLER[Dil.simdi][k] !== undefined ? DILLER[Dil.simdi][k] : DILLER.en[k] !== undefined ? DILLER.en[k] : k; return a.length ? s.replace(/\{(\d)\}/g, (_, i) => (a[i] === undefined ? "" : a[i])) : s; };
 const tarihYaz = (d, o) => { try { return d.toLocaleDateString(Dil.yerel, o); } catch (e) { return d.toLocaleDateString("en", o); } };
-const ulkeAdi = (k) => { try { return new Intl.DisplayNames([Dil.yerel], { type: "region" }).of(k); } catch (e) { return k; } };
+const ulkeAdi = (k) => { if (k === "TR" && Dil.simdi === "en") return "Türkiye"; try { return new Intl.DisplayNames([Dil.yerel], { type: "region" }).of(k); } catch (e) { return k; } };
+
+/* İnternetten JSON alır. Önce sayfanın kendi isteği; olmazsa telefonun isteği denenir (bazı ağlarda yalnız biri çalışır). */
+const _sureli = (p, ms) => new Promise((a, r) => { const z = setTimeout(() => r(new Error("süre")), ms); p.then((x) => { clearTimeout(z); a(x); }, (e) => { clearTimeout(z); r(e); }); });
+async function jsonAl(url) {
+  try { const r = await _sureli(fetch(url, { cache: "no-store" }), 15000); if (!r.ok) throw new Error("http " + r.status); return await r.json(); } catch (e) {
+    const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp; if (navigator.onLine === false || !H || !H.request) throw e;
+    const r = await _sureli(H.request({ method: "GET", url, connectTimeout: 10000, readTimeout: 12000 }), 20000); if (r.status !== 200) throw new Error("http " + r.status); return typeof r.data === "string" ? JSON.parse(r.data) : r.data;
+  }
+}
 
 /* ---------- Saat biçimi ---------- */
 const saat12Tel = (() => { try { return !!new Intl.DateTimeFormat(Dil.telefon, { hour: "numeric" }).resolvedOptions().hour12; } catch (e) { return false; } })();
