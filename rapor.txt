@@ -1,0 +1,42 @@
+cihaz sdk_gphone64_x86_64 15 Physical size: 1080x2340
+webview Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+Play Hizmetleri versionName=24.23.35 (190800-646585959)
+bekleme sonrası versionName=24.23.35 (190800-646585959)
+Starting: Intent { cmp=tv.dukkan.borckaza/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.borckaza/.MainActivity TotalTime: 1443 WaitTime: 1445 Complete 
+süreç 5463
+çıkış bilgisi ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+
+web görünümleri ["https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html","https://googleads.g.doubleclick.net/mads/static/sdk/native/sdk-core-v40.html","https://localhost/","https://googleads.g.doubleclick.net/mads/static/mad/sdk/native/sdk-core-v40-load","https://googleads.g.doubleclick.net/mads/gma?caps=inlineVideo_interactiveVideo_m"]
+web alanı [136,2340.25,2139.5,"0px"] [393,778,2.75,"en","en-US","Chrome/124.0.6367.219","0px","reklamli"]
+ilk ekran ["Choose location","US","UTC"]
+Riyad 
+iller 82
+ilçeler ["Bursa","Büyükorhan","Gemlik"]
+KONSOL Failed to load resource: the server responded with a status of 403 ()
+Bursa ["diyanet",32,false,"6:49 AM 8:19 AM 1:12 PM 3:34 PM 5:55 PM 7:20 PM"]
+izin penceresi topResumedActivity=ActivityRecord{eee1ea3 u0 tv.dukkan.borckaza/.MainActivity t8}
+ayara atılmadı mı EVET, uygulamada
+ilk kurulan bildirimler [29,{"imsak":false,"gunes":false,"ogle":false,"ikindi":false,"aksam":false,"yatsi":true},{"display":"granted"}]
+sonra ["19:47",30,"{\"id\":1000,\"title\":\"Time for Isha\",\"body\":\"Bursa · Isha: 7:47 PM\",\"schedule\":{\"at\":\"Fri Jan 01 19:47:00 UTC 2027\",\"count\":1,\"repeats\":false},\"sound\":\"vakit_tini.wav\",\"isExactNotification\":false,\"isExactMandatory\":false}",{"exact_alarm":"denied"},"[{\"id\":\"vakit_tini\",\"name\":\"Prayer notifications\",\"description\":\"\",\"importance\":4,\"visibility\":-1000,\"sound\":\"android.resource://tv.dukkan.borckaza/raw/vakit_tini\",\"vibration\":true,\"lights\":false,\"lightColor\":\"#000000\"},{\"id\":\"default\",\"name\":\"Default\",\"description\":\"Default\",\"importance\":3,\"visibility\":-1000,\"sound\":\"content://settings/system/notification_sound\",\"vibration\":false,\"lights\":false,\"lightColor\":\"#000000\"}]"]
+alarm sayısı 100
+tam vakit kartı true
+izin sayfası topResumedActivity=ActivityRecord{eafc640 u0 com.android.settings/.spa.SpaActivity t8}
+izinden sonra [{"exact_alarm":"granted"},false,30,"true|en|yatsi|0|tini|true|9335|BURSA|31."]
+ses ayarı topResumedActivity=ActivityRecord{e53a2d7 u0 com.android.settings/.SubSettings t8}
+kutu durumu {"sayi":0,"destek":true}
+ekle düğmesi text="Add to home screen"
+kutu sayısı {"sayi":1,"destek":true}
+bildirim ["NotificationRecord(0x0bc24032: pkg=tv.dukkan.borckaza user=UserHandle{0} id=1000 tag=null importance=4 key=0|tv.dukkan.borckaza|1000|null|10209: Notification(channel=vakit_tini shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0xff0e4d3a vis=PRIVATE))"] ["android.title=String (Time for Isha)","android.title=String (AT Translated Set 2 keyboard configured)","android.title=String (Serial console enabled)"]
+bildirim2 ["android.title=String (Time for Isha)","android.title=String (AT Translated Set 2 keyboard configured)","android.title=String (Serial console enabled)"]
+pusula Hold your phone flat
+geri tuşu pencereyi kapattı true
+klavye ["yaziyor",499,"0px"]
+kişi ["Ahmet"]
+reklam boyu 61px
+geri tuşu vakitlere vakit
+ikinci geri çıkış çıktı
+çökme 0 0
+konsol []
+bellek TOTAL    83745    43264    13140      247   247412    40583    29667     7670
+süre 198524
